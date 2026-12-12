@@ -1,0 +1,20 @@
+# ha_cnmaps 服务描述（本地补丁：上游缺失 services.yaml 导致启动时
+# "Failed to load services.yaml" ERROR，补上后消除）
+set_source:
+  name: 切换底图数据源
+  description: 切换地图底图数据源（与地图右下角工具栏等效）。
+  fields:
+    source:
+      name: 数据源
+      description: 目标底图数据源的标识。
+      required: true
+      example: amap-road
+      selector:
+        select:
+          options:
+            - amap-road
+            - amap-satellite
+            - tencent-satellite
+            - tianditu-vector
+            - tianditu-image
+            - ha-builtin
