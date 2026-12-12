@@ -25,6 +25,7 @@
     builtin: false,
     debug: false,
     autoReload: true,
+    darken: false,
     styles: { light: null, dark: null },
     sources: [],
   };
@@ -259,6 +260,59 @@
       var containers = deepQueryAll(document, BTN_CONTAINERS);
       containers.forEach(injectIntoContainer);
       return containers.length > 0;
+    }
+
+    /* ------------------------------------------- 暗色反色（本地补丁） */
+
+    // 暗色主题下对路网底图做 CSS filter 反色，匹配 HA 暗色观感
+    // （与 amap_ha 同参数；卫星影像跳过——反色观感差，由后端 paint 压暗兜底）
+    var DARK_FILTER = "invert(.9) hue-rotate(170deg) brightness(1.5) contrast(1.2) saturate(.3)";
+
+    function toLuminance(cssColor) {
+      var s = String(cssColor || "").trim();
+      var hex = s.match(/^#([0-9a-f]{3,8})$/i);
+      if (hex) {
+        var h = hex[1].toLowerCase();
+        if (h.length === 3 || h.length === 4) {
+          h = h.split("").map(function (c) { return c + c; }).join("");
+        }
+        var r = parseInt(h.slice(0, 2), 16);
+        var g = parseInt(h.slice(2, 4), 16);
+        var b = parseInt(h.slice(4, 6), 16);
+        return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      }
+      var m = s.match(/rgba?\(([^)]+)\)/);
+      if (!m) return null;
+      var parts = m[1].split(",").map(function (x) { return parseFloat(x); });
+      if (parts.length < 3 || parts.slice(0, 3).some(function (n) { return Number.isNaN(n); })) return null;
+      return (0.2126 * parts[0] + 0.7152 * parts[1] + 0.0722 * parts[2]) / 255;
+    }
+
+    // 判定 canvas 所在环境是否深色主题：主题变量会继承到 canvas，直接读 computed style
+    function isDarkCanvas(canvas) {
+      var cs = getComputedStyle(canvas);
+      var primary = cs.getPropertyValue("--primary-background-color").trim();
+      if (primary && primary.indexOf("var(") !== 0) {
+        var lum = toLuminance(primary);
+        if (lum !== null) return lum < 0.4;
+      }
+      var card = cs.getPropertyValue("--card-background-color").trim();
+      if (card && card.indexOf("var(") !== 0) {
+        var lum = toLuminance(card);
+        if (lum !== null) return lum < 0.4;
+      }
+      return false;
+    }
+
+    function applyDarkFilters() {
+      if (!CONFIG.darken) return;
+      var srcKey = String(CONFIG.source || "");
+      if (/satellite|imagery/i.test(srcKey)) return; // 卫星图交给后端 paint 压暗
+      deepQueryAll(document, "canvas.maplibregl-canvas").forEach(function (canvas) {
+        try {
+          canvas.style.filter = isDarkCanvas(canvas) ? DARK_FILTER : "";
+        } catch (e) {}
+      });
     }
 
     /** 从后端取最新配置（style.json 需要鉴权，带上 HA 的 access token） */
@@ -539,6 +593,7 @@
     TARGET_ELEMENTS.forEach(patchMapElement); // 已定义的直接挂
     patchElementRegistry();                   // 未定义的等 define 时挂
     tryInject();                              // 兼容已渲染完成的现存实例
+    applyDarkFilters();                       // 首扫：已渲染的 canvas 立即反色
 
     // ---- 兜底：DOM 监听（仅当生命周期挂钩失效时起作用）----
     // 若未来 HA 改了组件名，挂钩会静默失效，用 MutationObserver（递归
@@ -570,6 +625,7 @@
         pendingInject = false;
         observeShadowRoots(document); // 顺带给新出现的 shadow root 补挂 observer
         tryInject();
+        applyDarkFilters(); // 暗色反色：主题切换由 2s 轮询兜底重判
       }, 150);
     }
 

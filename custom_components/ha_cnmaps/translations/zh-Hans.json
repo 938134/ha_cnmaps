@@ -9,12 +9,18 @@
           "map_source": "数据源",
           "api_key": "天地图 API Key",
           "fix_china_offset": "坐标纠偏",
-          "precise_offset": "像素级精确纠偏"
+          "precise_offset": "像素级精确纠偏",
+          "darken_in_dark_mode": "暗色模式反色",
+          "debug": "打印排障日志",
+          "auto_reload": "自动刷新前端"
         },
         "data_description": {
           "api_key": "矢量与影像共用同一个 Key。Key 只保存在 HA 服务端，不会下发到浏览器。选非天地图数据源时留空即可。",
           "fix_china_offset": "国内地图用 GCJ-02 坐标，HA 实体是 WGS84。打开后瓦片反向平移，路网与实体对齐（默认开）。",
-          "precise_offset": "打开时每张瓦片最多拼 4 张源图（最准）；关掉只取 1 张，省 CPU。"
+          "precise_offset": "打开时每张瓦片最多拼 4 张源图（最准）；关掉只取 1 张，省 CPU。",
+          "darken_in_dark_mode": "打开后 HA 暗色主题下路网底图反色为夜间观感（CSS filter，与社区 amap_ha 同参数）；卫星影像改为压暗，不反色。",
+          "debug": "上游瓦片请求失败时在 HA 日志打印原因。",
+          "auto_reload": "设置变更后自动刷新页面。"
         },
         "errors": {
           "key_required": "天地图必须填写 API Key。",
@@ -36,12 +42,18 @@
           "map_source": "数据源",
           "api_key": "天地图 API Key",
           "fix_china_offset": "坐标纠偏",
-          "precise_offset": "像素级精确纠偏"
+          "precise_offset": "像素级精确纠偏",
+          "darken_in_dark_mode": "暗色模式反色",
+          "debug": "打印排障日志",
+          "auto_reload": "自动刷新前端"
         },
         "data_description": {
           "api_key": "始终显示；切换数据源时保留原值，不用重填。修改或清空都在这一页完成。",
           "fix_china_offset": "国内地图用 GCJ-02 坐标，HA 实体是 WGS84。打开后瓦片反向平移，路网与实体对齐（默认开）。",
-          "precise_offset": "打开时每张瓦片最多拼 4 张源图（最准）；关掉只取 1 张，省 CPU。"
+          "precise_offset": "打开时每张瓦片最多拼 4 张源图（最准）；关掉只取 1 张，省 CPU。",
+          "darken_in_dark_mode": "打开后 HA 暗色主题下路网底图反色为夜间观感（CSS filter，与社区 amap_ha 同参数）；卫星影像改为压暗，不反色。",
+          "debug": "上游瓦片请求失败时在 HA 日志打印原因。",
+          "auto_reload": "设置变更后自动刷新页面。"
         },
         "errors": {
           "key_required": "天地图必须填写 API Key。",
