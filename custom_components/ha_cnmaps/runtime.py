@@ -112,11 +112,16 @@ def build_style(
         "source": STYLE_SOURCE_ID,
     }
     if dark and options.get(CONF_DARKEN_IN_DARK_MODE):
-        layer["paint"] = {
-            "raster-brightness-max": 0.62,
-            "raster-contrast": 0.08,
-            "raster-saturation": -0.35,
-        }
+        # 暗色处理（本地补丁）：
+        # - 路网等普通底图：不加 paint，交由前端 CSS filter 反色
+        #   （invert+hue-rotate，与 amap_ha 同参数，匹配 HA 暗色主题观感）
+        # - 卫星影像：反色观感差，保留 paint 压暗兜底
+        if "satellite" in source.key or "imagery" in source.key:
+            layer["paint"] = {
+                "raster-brightness-max": 0.62,
+                "raster-contrast": 0.08,
+                "raster-saturation": -0.35,
+            }
     return {
         "version": 8,
         "name": f"{source.label}（{NAME}）",
@@ -179,6 +184,8 @@ def build_frontend_config(
         "builtin": bool(source.builtin),
         "debug": bool(options.get(CONF_DEBUG)),
         "autoReload": bool(options.get(CONF_AUTO_RELOAD)),
+        # 暗色反色开关（本地补丁）：前端据此决定是否给 canvas 加反色 filter
+        "darken": bool(options.get(CONF_DARKEN_IN_DARK_MODE)),
         "styles": build_styles(options, tile_path=tile_path),
         # 工具栏用：所有可选数据源列表
         "sources": [

@@ -9,12 +9,18 @@
           "map_source": "Map source",
           "api_key": "Tianditu API key",
           "fix_china_offset": "Fix China datum offset",
-          "precise_offset": "Pixel-accurate offset fix"
+          "precise_offset": "Pixel-accurate offset fix",
+          "darken_in_dark_mode": "Invert base map in dark mode",
+          "debug": "Debug logging",
+          "auto_reload": "Auto-reload frontend"
         },
         "data_description": {
           "api_key": "Vector and image share the same key. Stored on the HA server only. Leave empty for non-Tianditu sources.",
           "fix_china_offset": "Chinese maps use GCJ-02 while HA entities are WGS84. Enable to shift tiles back so roads and entities align (default on).",
-          "precise_offset": "On: up to 4 upstream tiles per tile (most accurate). Off: single tile, saves CPU."
+          "precise_offset": "On: up to 4 upstream tiles per tile (most accurate). Off: single tile, saves CPU.",
+          "darken_in_dark_mode": "Invert road-map tiles to a night look under HA dark theme (CSS filter). Satellite imagery is dimmed instead of inverted.",
+          "debug": "Log upstream tile fetch failures to the HA log.",
+          "auto_reload": "Reload the page automatically after option changes."
         },
         "errors": {
           "key_required": "Tianditu requires an API key.",
@@ -36,12 +42,18 @@
           "map_source": "Map source",
           "api_key": "Tianditu API key",
           "fix_china_offset": "Fix China datum offset",
-          "precise_offset": "Pixel-accurate offset fix"
+          "precise_offset": "Pixel-accurate offset fix",
+          "darken_in_dark_mode": "Invert base map in dark mode",
+          "debug": "Debug logging",
+          "auto_reload": "Auto-reload frontend"
         },
         "data_description": {
           "api_key": "Always visible. The key is preserved when switching sources — edit or clear it here.",
           "fix_china_offset": "Chinese maps use GCJ-02 while HA entities are WGS84. Enable to shift tiles back (default on).",
-          "precise_offset": "On: up to 4 upstream tiles per tile (most accurate). Off: single tile, saves CPU."
+          "precise_offset": "On: up to 4 upstream tiles per tile (most accurate). Off: single tile, saves CPU.",
+          "darken_in_dark_mode": "Invert road-map tiles to a night look under HA dark theme (CSS filter). Satellite imagery is dimmed instead of inverted.",
+          "debug": "Log upstream tile fetch failures to the HA log.",
+          "auto_reload": "Reload the page automatically after option changes."
         },
         "errors": {
           "key_required": "Tianditu requires an API key.",

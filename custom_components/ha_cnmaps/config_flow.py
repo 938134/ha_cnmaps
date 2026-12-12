@@ -22,6 +22,9 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
     CONF_API_KEY,
+    CONF_AUTO_RELOAD,
+    CONF_DARKEN_IN_DARK_MODE,
+    CONF_DEBUG,
     CONF_FIX_CHINA_OFFSET,
     CONF_KEYS,
     CONF_MAP_SOURCE,
@@ -79,6 +82,16 @@ def _options_schema(options: Mapping[str, Any] | None) -> vol.Schema:
         vol.Optional(CONF_PRECISE_OFFSET, default=bool(
             options.get(CONF_PRECISE_OFFSET, True)
         )): selector.BooleanSelector(),
+        # 高级选项（本地补丁：const.py 已预留 ADVANCED_FIELDS，v1.0.3 未接表单，此处补上）
+        vol.Optional(CONF_DARKEN_IN_DARK_MODE, default=bool(
+            options.get(CONF_DARKEN_IN_DARK_MODE, False)
+        )): selector.BooleanSelector(),
+        vol.Optional(CONF_DEBUG, default=bool(
+            options.get(CONF_DEBUG, False)
+        )): selector.BooleanSelector(),
+        vol.Optional(CONF_AUTO_RELOAD, default=bool(
+            options.get(CONF_AUTO_RELOAD, True)
+        )): selector.BooleanSelector(),
     }
     return vol.Schema(fields)
 
@@ -102,6 +115,9 @@ def _save_options(user_input: dict, base: Mapping[str, Any] | None = None) -> di
     base[CONF_KEYS] = keys
     base[CONF_FIX_CHINA_OFFSET] = bool(user_input.get(CONF_FIX_CHINA_OFFSET, True))
     base[CONF_PRECISE_OFFSET] = bool(user_input.get(CONF_PRECISE_OFFSET, True))
+    base[CONF_DARKEN_IN_DARK_MODE] = bool(user_input.get(CONF_DARKEN_IN_DARK_MODE, False))
+    base[CONF_DEBUG] = bool(user_input.get(CONF_DEBUG, False))
+    base[CONF_AUTO_RELOAD] = bool(user_input.get(CONF_AUTO_RELOAD, True))
     return normalize_options(base)
 
 
