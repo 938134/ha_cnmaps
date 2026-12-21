@@ -1,0 +1,26 @@
+# ha_cnmaps 只注册一个服务；最新版 HA 要求注册服务的集成提供本文件，
+# 否则启动时会报 "Failed to load services.yaml for integration: ha_cnmaps"。
+set_source:
+  name: 切换地图源
+  description: 切换 ha_cnmaps 的底图数据源（前端工具栏按钮调用同一服务）。
+  fields:
+    source:
+      name: 数据源
+      description: 目标数据源。
+      required: true
+      example: amap-road
+      selector:
+        select:
+          options:
+            - value: ha-builtin
+              label: HA 自带地图
+            - value: amap-road
+              label: 高德 · 路网图
+            - value: amap-satellite
+              label: 高德 · 卫星影像
+            - value: tencent-satellite
+              label: 腾讯 · 卫星影像
+            - value: tianditu-vector
+              label: 天地图 · 矢量
+            - value: tianditu-image
+              label: 天地图 · 影像
