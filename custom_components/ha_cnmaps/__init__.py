@@ -17,7 +17,7 @@ from pathlib import Path
 
 import voluptuous as vol
 
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
@@ -81,8 +81,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     _async_register_views(hass)
 
     token = await async_get_or_create_token(hass)
+    asset = await hass.async_add_executor_job(_read_asset)
     runtime = build_runtime(
-        hass, dict(entry.options), token, _read_asset(), INTEGRATION_VERSION
+        hass, dict(entry.options), token, asset, INTEGRATION_VERSION
     )
     hass.data[DOMAIN][DATA_RUNTIME] = runtime
     _apply_frontend(hass, runtime)
@@ -127,8 +128,12 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
     token = (
         previous.token if previous is not None else await async_get_or_create_token(hass)
     )
+    asset = await hass.async_add_executor_job(_read_asset)
+    if entry.state is not ConfigEntryState.LOADED:
+        # 等待读文件期间集成可能已被禁用/卸载：不再写回 runtime，也不再注入
+        return
     runtime = build_runtime(
-        hass, dict(entry.options), token, _read_asset(), INTEGRATION_VERSION
+        hass, dict(entry.options), token, asset, INTEGRATION_VERSION
     )
     store[DATA_RUNTIME] = runtime
     _apply_frontend(hass, runtime)
